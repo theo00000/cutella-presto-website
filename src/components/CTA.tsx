@@ -17,14 +17,14 @@ export default function CTA() {
               <a
                 href="https://wa.me/6281325765400"
                 target="_blank"
-                className="rounded-full bg-white px-8 py-4 text-center font-bold !text-[#3D2A18] transition hover:scale-105"
+                className="rounded-full bg-white px-8 py-4 text-center font-bold !text-[#000000] hover:!text-[#6a4018] transition hover:scale-105"
               >
                 Hubungi WhatsApp
               </a>
 
               <a
                 href="#produk"
-                className="rounded-full border border-white px-8 py-4 text-center font-semibold transition hover:bg-white hover:text-[#3D2A18]"
+                className="rounded-full border border-white px-8 py-4 text-center font-semibold transition hover:bg-white hover:!text-[#6a4018]"
               >
                 Lihat Produk
               </a>
