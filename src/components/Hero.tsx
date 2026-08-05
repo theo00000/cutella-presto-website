@@ -80,7 +80,7 @@ export default function Hero() {
         {/* RIGHT */}
 
         <div className="relative">
-          <div className="absolute -top-8 -right-8 rounded-3xl bg-white p-5 shadow-xl">
+          <div className="absolute -top-8 -right-8 z-20 rounded-3xl bg-white p-5 shadow-xl">
             <p className="text-sm font-semibold text-[#3D2A18]">
               ⭐ Best Seller
             </p>
@@ -88,14 +88,15 @@ export default function Hero() {
             <p className="mt-2 text-2xl font-bold text-[#D7A93C]">Original</p>
           </div>
 
-          <div className="overflow-hidden rounded-[40px] bg-[#FFF5E7] shadow-2xl">
+          <div className="relative h-[600px] w-full overflow-hidden rounded-[40px] bg-[#FFF5E7] shadow-2xl">
             <Image
-              src="/hero-product.svg"
-              alt="Cutella"
+              src="/hero-product.png"
+              alt="Cutella Presto Original"
               width={700}
               height={700}
               priority
-              className="h-80 w-full object-cover transition duration-500 hover:scale-105 sm:h-[420px]"
+              className="object-contain transition-transform duration-500 hover:scale-105"
+              sizes="(max-width: 768px) 100vw, 50vw"
             />
           </div>
 

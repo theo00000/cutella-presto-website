@@ -11,7 +11,7 @@ export default function About() {
         <div className="relative">
           <div className="overflow-hidden rounded-[36px] bg-[#FFF5E7] shadow-2xl">
             <Image
-              src="/about.jpg"
+              src="/logo_cutella.jpeg"
               alt="Tentang Cutella"
               width={700}
               height={700}
