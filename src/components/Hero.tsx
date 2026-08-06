@@ -1,7 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
 
 const wa =
   "https://wa.me/6281325765400?text=Saya%20ingin%20memesan%20Keripik%20Cutella%20Presto";
@@ -35,12 +32,7 @@ export default function Hero() {
       <div className="absolute inset-0 -z-10 bg-gradient-to-br from-white/10 via-transparent to-[#FFF7EC]" />
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         {/* LEFT */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="space-y-8"
-        >
+        <div className="animate-fade-up space-y-8">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#EDF5E2] px-4 py-2 text-sm font-semibold text-[#55723E]">
             <span className="h-2 w-2 animate-pulse rounded-full bg-[#6B8E4E]" />
             Sejak 2015 • UMKM Jember
@@ -97,14 +89,9 @@ export default function Hero() {
               </div>
             ))}
           </div>
-        </motion.div>
+        </div>
         {/* RIGHT */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, ease: "easeOut", delay: 0.15 }}
-          className="relative"
-        >
+        <div className="animate-fade-up relative [animation-delay:150ms]">
           <div className="absolute top-3 right-3 z-20 rounded-xl bg-white p-3 shadow-xl transition hover:-translate-y-1 sm:top-4 sm:right-4 sm:rounded-2xl sm:p-4">
             <p className="text-xs font-semibold text-[#3D2A18] sm:text-sm">
               ⭐ Best Seller
@@ -129,7 +116,7 @@ export default function Hero() {
 
             <h3 className="mt-1 text-sm font-bold text-[#3D2A18] sm:text-base">Teknologi Presto</h3>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -28,11 +28,8 @@ export default function Navbar() {
   }, []);
 
   return (
-    <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.4, ease: "easeOut" }}
-      className={`fixed left-0 top-0 z-50 w-full transition-all duration-300 ${
+    <header
+      className={`animate-fade-down fixed left-0 top-0 z-50 w-full transition-all duration-300 ${
         scrolled
           ? "bg-white/90 shadow-lg shadow-black/5 backdrop-blur-xl"
           : "bg-transparent"
@@ -140,6 +137,6 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }
