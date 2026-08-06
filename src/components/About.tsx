@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Flame, Recycle, Sprout } from "lucide-react";
 
 export default function About() {
   return (
@@ -14,7 +13,7 @@ export default function About() {
         {/* IMAGE */}
 
         <div className="relative">
-          <div className="relative mx-auto aspect-square w-full max-w-110 overflow-hidden rounded-[36px] bg-[#FFF5E7] shadow-2xl sm:mx-0">
+          <div className="relative mx-auto aspect-square w-full max-w-110 overflow-hidden rounded-[36px] bg-[#FFF5E7] shadow-2xl ring-1 ring-black/5 sm:mx-0">
             <Image
               src="/owner-foto.jpeg"
               alt="Tentang Cutella"
@@ -44,17 +43,19 @@ export default function About() {
             Menghadirkan Keripik Singkong Berkualitas Sejak 2015
           </h2>
 
-          <p className="mt-8 leading-8 text-[#6F5A44] sm:leading-9">
-            Cutella Presto merupakan UMKM asal Jember yang memproduksi keripik
-            singkong menggunakan teknologi presto sehingga menghasilkan tekstur
-            yang lebih renyah, gurih, dan tetap alami.
-          </p>
+          <div className="mt-6 space-y-5">
+            <p className="leading-8 text-[#6F5A44] sm:leading-9">
+              Cutella Presto merupakan UMKM asal Jember yang memproduksi
+              keripik singkong menggunakan teknologi presto sehingga
+              menghasilkan tekstur yang lebih renyah, gurih, dan tetap alami.
+            </p>
 
-          <p className="mt-6 leading-8 text-[#6F5A44] sm:leading-9">
-            Kami menggunakan singkong pilihan dari petani lokal sebagai bentuk
-            dukungan terhadap pertanian daerah sekaligus menjaga kualitas produk
-            yang selalu segar.
-          </p>
+            <p className="leading-8 text-[#6F5A44] sm:leading-9">
+              Kami menggunakan singkong pilihan dari petani lokal sebagai
+              bentuk dukungan terhadap pertanian daerah sekaligus menjaga
+              kualitas produk yang selalu segar.
+            </p>
+          </div>
         </div>
       </div>
     </section>
