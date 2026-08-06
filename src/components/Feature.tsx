@@ -1,4 +1,12 @@
-import { Leaf, Sprout, Flame, Sparkles, Cookie, Star } from "lucide-react";
+import {
+  Leaf,
+  Sprout,
+  Flame,
+  Sparkles,
+  Cookie,
+  Star,
+  Recycle,
+} from "lucide-react";
 
 const features = [
   {
@@ -30,6 +38,12 @@ const features = [
     title: "Tekstur Tebal & Empuk",
     description:
       "Irisan singkong tebal dengan tekstur empuk di setiap gigitan, memberikan sensasi makan yang lebih memuaskan.",
+  },
+  {
+    icon: Recycle,
+    title: "Zero Waste",
+    description:
+      "Ampas bekas cuci singkong diolah menjadi tepung singkong, dan kulit singkong dijual kembali agar tidak ada yang terbuang sia-sia.",
   },
 ];
 
@@ -90,7 +104,10 @@ export default function Feature() {
                 group-hover:rotate-6
                 "
               >
-                <item.icon className="h-9 w-9 text-[#55723E]" strokeWidth={1.75} />
+                <item.icon
+                  className="h-9 w-9 text-[#55723E]"
+                  strokeWidth={1.75}
+                />
               </div>
 
               <h3

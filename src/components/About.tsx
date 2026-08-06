@@ -1,12 +1,6 @@
 import Image from "next/image";
 import { Flame, Recycle, Sprout } from "lucide-react";
 
-const highlights = [
-  { icon: Sprout, label: "Singkong Lokal Jember" },
-  { icon: Flame, label: "Teknologi Presto" },
-  { icon: Recycle, label: "Zero Waste" },
-];
-
 export default function About() {
   return (
     <section
@@ -59,24 +53,8 @@ export default function About() {
           <p className="mt-6 leading-8 text-[#6F5A44] sm:leading-9">
             Kami menggunakan singkong pilihan dari petani lokal sebagai bentuk
             dukungan terhadap pertanian daerah sekaligus menjaga kualitas produk
-            yang selalu segar. Ampas bekas cuci singkong diolah menjadi tepung
-            singkong, dan kulit singkong dijual kembali agar tidak ada yang
-            terbuang sia-sia.
+            yang selalu segar.
           </p>
-
-          <div className="mt-8 flex flex-wrap gap-4 sm:gap-6">
-            {highlights.map((item) => (
-              <div key={item.label} className="flex items-center gap-3">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#EDF5E2] text-[#55723E]">
-                  <item.icon className="h-5 w-5" strokeWidth={1.75} />
-                </span>
-
-                <span className="text-sm font-semibold text-[#3D2A18]">
-                  {item.label}
-                </span>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>
