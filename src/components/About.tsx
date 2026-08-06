@@ -2,7 +2,10 @@ import Image from "next/image";
 
 export default function About() {
   return (
-    <section id="tentang" className="relative overflow-hidden py-16 sm:py-20 lg:py-24">
+    <section
+      id="tentang"
+      className="relative overflow-hidden py-16 sm:py-20 lg:py-24"
+    >
       <div className="absolute left-0 top-10 h-48 w-48 rounded-full bg-[#FFF2D6] opacity-70 blur-3xl sm:h-72 sm:w-72" />
 
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-2 lg:gap-16">
@@ -11,7 +14,7 @@ export default function About() {
         <div className="relative">
           <div className="relative aspect-square w-full max-w-110 overflow-hidden rounded-[36px] bg-[#FFF5E7] shadow-2xl sm:mx-0 mx-auto">
             <Image
-              src="/logo_cutella.jpeg"
+              src="/owner-foto.jpeg"
               alt="Tentang Cutella"
               fill
               className="object-cover transition duration-500 hover:scale-105"
@@ -22,7 +25,9 @@ export default function About() {
           <div className="absolute -bottom-5 left-4 rounded-2xl bg-white px-5 py-4 shadow-xl sm:-bottom-8 sm:left-8 sm:rounded-3xl sm:px-8 sm:py-6">
             <p className="text-xs text-[#8B7562] sm:text-sm">Berdiri Sejak</p>
 
-            <h3 className="mt-1 text-2xl font-bold text-[#D7A93C] sm:text-4xl">2015</h3>
+            <h3 className="mt-1 text-2xl font-bold text-[#D7A93C] sm:text-4xl">
+              2015
+            </h3>
           </div>
         </div>
 
@@ -89,6 +94,18 @@ export default function About() {
 
               <p className="mt-3 text-[#7C6956] leading-7">
                 Diproduksi secara lokal dengan standar kualitas terbaik.
+              </p>
+            </div>
+
+            <div className="rounded-3xl bg-white p-5 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:col-span-2 sm:p-6">
+              <h4 className="text-lg font-bold text-[#3D2A18] sm:text-xl">
+                ♻️ Zero Waste
+              </h4>
+
+              <p className="mt-3 text-[#7C6956] leading-7">
+                Ampas bekas cuci singkong diolah menjadi tepung singkong, dan
+                kulit singkong dijual kembali agar tidak ada yang terbuang
+                sia-sia.
               </p>
             </div>
           </div>
