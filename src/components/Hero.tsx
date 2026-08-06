@@ -52,7 +52,8 @@ export default function Hero() {
 
             <p className="mt-6 text-base leading-8 text-(--text-muted) sm:text-lg sm:leading-9">
               Singkong pilihan Jember diolah dengan metode presto agar setiap
-              gigitan tetap renyah, ringan, dan bebas bahan pengawet. Cocok
+              gigitan tetap renyah, ringan, dan bebas bahan pengawet. Tekstur
+              tebal dan empuk membuat setiap gigitan makin memuaskan. Cocok
               untuk camilan harian dan oleh-oleh keluarga.
             </p>
           </div>
