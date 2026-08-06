@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
 
 const menu = [
   { title: "Beranda", href: "#beranda" },
@@ -105,15 +104,13 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="overflow-hidden bg-white/95 shadow-lg backdrop-blur-xl md:hidden"
-          >
+      <div
+        className={`grid overflow-hidden bg-white/95 shadow-lg backdrop-blur-xl transition-[grid-template-rows] duration-300 ease-in-out md:hidden ${
+          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
+      >
+        <div className="overflow-hidden">
+          {open && (
             <div className="space-y-2 p-5">
               {menu.map((item) => (
                 <a
@@ -134,9 +131,9 @@ export default function Navbar() {
                 Pesan Sekarang
               </a>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </div>
+      </div>
     </header>
   );
 }

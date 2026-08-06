@@ -35,11 +35,6 @@ export default function Hero() {
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         {/* LEFT */}
         <div className="animate-fade-up space-y-8">
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#EDF5E2] px-4 py-2 text-sm font-semibold text-[#55723E]">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[#6B8E4E]" />
-            Sejak 2015 • UMKM Jember
-          </span>
-
           <div className="max-w-2xl">
             <h1
               className="text-4xl font-bold leading-tight text-[#3D2A18] sm:text-5xl lg:text-6xl"
@@ -100,7 +95,9 @@ export default function Hero() {
               ⭐ Best Seller
             </p>
 
-            <p className="mt-1 text-lg font-bold text-[#D7A93C] sm:mt-2 sm:text-2xl">Original</p>
+            <p className="mt-1 text-lg font-bold text-[#D7A93C] sm:mt-2 sm:text-2xl">
+              Original
+            </p>
           </div>
 
           <div className="relative mx-auto aspect-2/3 w-full max-w-75 overflow-hidden rounded-[40px] bg-[#FFF5E7] shadow-2xl sm:max-w-95 lg:mx-0 lg:max-w-110">
@@ -115,9 +112,13 @@ export default function Hero() {
           </div>
 
           <div className="absolute -bottom-5 left-4 rounded-2xl bg-white p-4 shadow-xl transition hover:-translate-y-1 sm:-bottom-8 sm:left-8 sm:rounded-3xl sm:p-6">
-            <p className="text-xs text-[#777] sm:text-sm">Diproduksi Menggunakan</p>
+            <p className="text-xs text-[#777] sm:text-sm">
+              Diproduksi Menggunakan
+            </p>
 
-            <h3 className="mt-1 text-sm font-bold text-[#3D2A18] sm:text-base">Teknologi Presto</h3>
+            <h3 className="mt-1 text-sm font-bold text-[#3D2A18] sm:text-base">
+              Teknologi Presto
+            </h3>
           </div>
         </div>
       </div>
