@@ -15,7 +15,7 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "Cutella Presto",
+    default: "Website Profile Cutella Presto",
     template: "%s | Cutella Presto",
   },
   description: "Keripik Singkong Presto Premium khas Jember.",
