@@ -1,32 +1,32 @@
-import { title } from "framer-motion/client";
+import { Leaf, Sprout, Flame, Sparkles, Cookie, Star } from "lucide-react";
 
 const features = [
   {
-    icon: "🌿",
+    icon: Leaf,
     title: "100% Bahan Alami",
     description:
       "Diproduksi dari singkong pilihan tanpa bahan pengawet sehingga tetap sehat dan aman dikonsumsi.",
   },
   {
-    icon: "🥔",
+    icon: Sprout,
     title: "Singkong Lokal",
     description:
       "Menggunakan singkong berkualitas dari petani lokal Jember sebagai bentuk dukungan terhadap UMKM dan pertanian daerah.",
   },
   {
-    icon: "🔥",
+    icon: Flame,
     title: "Teknologi Presto",
     description:
       "Proses presto menghasilkan tekstur keripik yang lebih renyah, ringan, dan memiliki cita rasa khas.",
   },
   {
-    icon: "⭐",
+    icon: Sparkles,
     title: "8 Varian Rasa",
     description:
       "Tersedia berbagai pilihan rasa mulai dari Original hingga varian favorit lainnya untuk semua kalangan.",
   },
   {
-    icon: "🍟",
+    icon: Cookie,
     title: "Tekstur Tebal & Empuk",
     description:
       "Irisan singkong tebal dengan tekstur empuk di setiap gigitan, memberikan sensasi makan yang lebih memuaskan.",
@@ -90,7 +90,7 @@ export default function Feature() {
                 group-hover:rotate-6
                 "
               >
-                {item.icon}
+                <item.icon className="h-9 w-9 text-[#55723E]" strokeWidth={1.75} />
               </div>
 
               <h3
@@ -142,7 +142,10 @@ export default function Feature() {
             </div>
 
             <div>
-              <h3 className="text-5xl font-bold text-[#E4B75B]">⭐ 4.9</h3>
+              <h3 className="flex items-center justify-center gap-2 text-5xl font-bold text-[#E4B75B]">
+                <Star className="h-9 w-9 fill-[#E4B75B]" strokeWidth={1.75} />
+                4.9
+              </h3>
 
               <p className="mt-3 text-white/80">Kepuasan Pelanggan</p>
             </div>
