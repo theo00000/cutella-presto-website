@@ -1,12 +1,4 @@
-import {
-  Leaf,
-  Sprout,
-  Flame,
-  Sparkles,
-  Cookie,
-  Star,
-  Recycle,
-} from "lucide-react";
+import { Leaf, Sprout, Flame, Sparkles, Cookie, Recycle } from "lucide-react";
 
 const features = [
   {
@@ -139,39 +131,6 @@ export default function Feature() {
               </p>
             </div>
           ))}
-        </div>
-
-        {/* Bottom Stats */}
-
-        <div className="mt-24 rounded-[40px] bg-linear-to-r from-[#3D2A18] to-[#5B3E29] p-10 text-white">
-          <div className="grid gap-10 text-center sm:grid-cols-2 lg:grid-cols-4">
-            <div>
-              <h3 className="text-5xl font-bold text-[#E4B75B]">10+</h3>
-
-              <p className="mt-3 text-white/80">Tahun Pengalaman</p>
-            </div>
-
-            <div>
-              <h3 className="text-5xl font-bold text-[#E4B75B]">8</h3>
-
-              <p className="mt-3 text-white/80">Varian Rasa</p>
-            </div>
-
-            <div>
-              <h3 className="text-5xl font-bold text-[#E4B75B]">100%</h3>
-
-              <p className="mt-3 text-white/80">Tanpa Pengawet</p>
-            </div>
-
-            <div>
-              <h3 className="flex items-center justify-center gap-2 text-5xl font-bold text-[#E4B75B]">
-                <Star className="h-9 w-9 fill-[#E4B75B]" strokeWidth={1.75} />
-                4.9
-              </h3>
-
-              <p className="mt-3 text-white/80">Kepuasan Pelanggan</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
