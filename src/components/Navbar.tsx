@@ -31,7 +31,7 @@ export default function Navbar() {
     <header
       className={`animate-fade-down fixed left-0 top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? "bg-white/90 shadow-lg shadow-black/5 backdrop-blur-xl"
+          ? "bg-white/95 shadow-lg shadow-black/5"
           : "bg-transparent"
       }`}
     >

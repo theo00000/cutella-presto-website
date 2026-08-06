@@ -82,7 +82,16 @@ export default function Testimonial() {
         </p>
       </div>
 
-      <div className="mt-14 flex w-max gap-6 marquee-track">
+      {/* Mobile: plain swipeable strip, no animation — the infinite
+          marquee below runs forever and isn't worth the battery/CPU
+          cost on phones. sm+: auto-scrolling marquee. */}
+      <div className="mt-14 flex gap-6 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:hidden [&::-webkit-scrollbar]:hidden">
+        {testimonials.map((item) => (
+          <TestimonialCard key={item.name} item={item} />
+        ))}
+      </div>
+
+      <div className="mt-14 hidden w-max gap-6 marquee-track sm:flex">
         {track.map((item, i) => (
           <TestimonialCard key={`${item.name}-${i}`} item={item} />
         ))}

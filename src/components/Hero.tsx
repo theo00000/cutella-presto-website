@@ -9,8 +9,10 @@ export default function Hero() {
       id="beranda"
       className="relative isolate overflow-hidden bg-[var(--surface)] py-16 sm:py-20 lg:py-24"
     >
-      {/* Background */}
-      <div className="absolute inset-0 -z-10 overflow-hidden">
+      {/* Background — hidden on mobile: 5 stacked blur filters (up to 160px)
+          are expensive to paint/composite on weak mobile GPUs, and the
+          decoration barely reads on a small viewport anyway. */}
+      <div className="absolute inset-0 -z-10 hidden overflow-hidden sm:block">
         <div className="absolute -left-24 top-0 h-72 w-72 rounded-full bg-[#F8E3B7] opacity-70 blur-3xl sm:-left-32 sm:h-96 sm:w-96" />
 
         <div className="absolute left-32 top-44 h-60 w-60 rounded-full bg-[#FFE8B3] opacity-60 blur-[120px]" />
