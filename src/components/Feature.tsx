@@ -73,7 +73,7 @@ export default function Feature() {
 
         {/* Cards */}
 
-        <div className="mt-20 grid gap-8 sm:grid-cols-2 xl:grid-cols-5">
+        <div className="mt-20 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((item) => (
             <div
               key={item.title}
@@ -83,11 +83,14 @@ export default function Feature() {
               bg-[#FFF8EC]
               p-8
               shadow-lg
+              ring-1
+              ring-black/5
               transition-all
               duration-300
-              hover:-translate-y-3
+              hover:-translate-y-2
               hover:bg-[#E4B75B]
               hover:shadow-2xl
+              hover:ring-transparent
               "
             >
               <div
@@ -99,9 +102,11 @@ export default function Feature() {
                 justify-center
                 rounded-3xl
                 bg-white
-                text-4xl
+                shadow-sm
                 transition
+                duration-300
                 group-hover:rotate-6
+                group-hover:scale-105
                 "
               >
                 <item.icon
