@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="sm:col-span-2 md:col-span-1">
           <a href="#beranda" className="group mb-5 flex items-center gap-3">
             <Image
-              src="/logo-cutella-presto-website.svg"
+              src="/logo-cutella-presto-website.png"
               alt="Cutella"
               width={56}
               height={56}

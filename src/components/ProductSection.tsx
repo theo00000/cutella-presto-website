@@ -1,5 +1,3 @@
-"use client";
-
 import { defaultProducts } from "@/lib/product-data";
 import ProductCard from "./ProductCard";
 

@@ -43,7 +43,7 @@ export default function Navbar() {
 
         <a href="#beranda" className="group flex items-center gap-3">
           <Image
-            src="/logo-cutella-presto-website.svg"
+            src="/logo-cutella-presto-website.png"
             alt="Cutella"
             width={56}
             height={56}

@@ -115,7 +115,7 @@ export default function Hero() {
 
           <div className="relative mx-auto aspect-2/3 w-full max-w-75 overflow-hidden rounded-[40px] bg-[#FFF5E7] shadow-2xl sm:max-w-95 lg:mx-0 lg:max-w-110">
             <Image
-              src="/hero-product.png"
+              src="/hero-product.jpg"
               alt="Cutella Presto Original"
               fill
               priority
