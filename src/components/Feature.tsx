@@ -59,7 +59,7 @@ export default function Feature() {
 
         {/* Cards */}
 
-        <div className="mt-20 grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-20 grid gap-8 sm:grid-cols-2 xl:grid-cols-5">
           {features.map((item) => (
             <div
               key={item.title}
