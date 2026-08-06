@@ -1,4 +1,11 @@
 import Image from "next/image";
+import { Flame, Recycle, Sprout } from "lucide-react";
+
+const highlights = [
+  { icon: Sprout, label: "Singkong Lokal Jember" },
+  { icon: Flame, label: "Teknologi Presto" },
+  { icon: Recycle, label: "Zero Waste" },
+];
 
 export default function About() {
   return (
@@ -7,12 +14,13 @@ export default function About() {
       className="relative overflow-hidden py-16 sm:py-20 lg:py-24"
     >
       <div className="absolute left-0 top-10 h-48 w-48 rounded-full bg-[#FFF2D6] opacity-70 blur-3xl sm:h-72 sm:w-72" />
+      <div className="absolute -right-10 bottom-0 hidden h-72 w-72 rounded-full bg-[#EDF5E2] opacity-60 blur-3xl sm:block" />
 
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-2 lg:gap-16">
         {/* IMAGE */}
 
         <div className="relative">
-          <div className="relative aspect-square w-full max-w-110 overflow-hidden rounded-[36px] bg-[#FFF5E7] shadow-2xl sm:mx-0 mx-auto">
+          <div className="relative mx-auto aspect-square w-full max-w-110 overflow-hidden rounded-[36px] bg-[#FFF5E7] shadow-2xl sm:mx-0">
             <Image
               src="/owner-foto.jpeg"
               alt="Tentang Cutella"
@@ -51,63 +59,23 @@ export default function About() {
           <p className="mt-6 leading-8 text-[#6F5A44] sm:leading-9">
             Kami menggunakan singkong pilihan dari petani lokal sebagai bentuk
             dukungan terhadap pertanian daerah sekaligus menjaga kualitas produk
-            yang selalu segar.
+            yang selalu segar. Ampas bekas cuci singkong diolah menjadi tepung
+            singkong, dan kulit singkong dijual kembali agar tidak ada yang
+            terbuang sia-sia.
           </p>
 
-          {/* FEATURES */}
+          <div className="mt-8 flex flex-wrap gap-4 sm:gap-6">
+            {highlights.map((item) => (
+              <div key={item.label} className="flex items-center gap-3">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#EDF5E2] text-[#55723E]">
+                  <item.icon className="h-5 w-5" strokeWidth={1.75} />
+                </span>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2">
-            <div className="rounded-3xl bg-white p-5 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-6">
-              <h4 className="text-lg font-bold text-[#3D2A18] sm:text-xl">
-                🌿 Bahan Alami
-              </h4>
-
-              <p className="mt-3 text-[#7C6956] leading-7">
-                Tanpa bahan pengawet dan dibuat dari singkong pilihan.
-              </p>
-            </div>
-
-            <div className="rounded-3xl bg-white p-5 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-6">
-              <h4 className="text-lg font-bold text-[#3D2A18] sm:text-xl">
-                🥔 Singkong Lokal
-              </h4>
-
-              <p className="mt-3 text-[#7C6956] leading-7">
-                Mendukung petani lokal Jember sebagai bahan baku utama.
-              </p>
-            </div>
-
-            <div className="rounded-3xl bg-white p-5 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-6">
-              <h4 className="text-lg font-bold text-[#3D2A18] sm:text-xl">
-                ⭐ Teknologi Presto
-              </h4>
-
-              <p className="mt-3 text-[#7C6956] leading-7">
-                Lebih renyah, lebih ringan, dan cita rasa tetap terjaga.
-              </p>
-            </div>
-
-            <div className="rounded-3xl bg-white p-5 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-6">
-              <h4 className="text-lg font-bold text-[#3D2A18] sm:text-xl">
-                ❤️ UMKM Jember
-              </h4>
-
-              <p className="mt-3 text-[#7C6956] leading-7">
-                Diproduksi secara lokal dengan standar kualitas terbaik.
-              </p>
-            </div>
-
-            <div className="rounded-3xl bg-white p-5 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:col-span-2 sm:p-6">
-              <h4 className="text-lg font-bold text-[#3D2A18] sm:text-xl">
-                ♻️ Zero Waste
-              </h4>
-
-              <p className="mt-3 text-[#7C6956] leading-7">
-                Ampas bekas cuci singkong diolah menjadi tepung singkong, dan
-                kulit singkong dijual kembali agar tidak ada yang terbuang
-                sia-sia.
-              </p>
-            </div>
+                <span className="text-sm font-semibold text-[#3D2A18]">
+                  {item.label}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       </div>
