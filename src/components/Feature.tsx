@@ -1,3 +1,5 @@
+import { title } from "framer-motion/client";
+
 const features = [
   {
     icon: "🌿",
@@ -22,6 +24,12 @@ const features = [
     title: "8 Varian Rasa",
     description:
       "Tersedia berbagai pilihan rasa mulai dari Original hingga varian favorit lainnya untuk semua kalangan.",
+  },
+  {
+    icon: "🍟",
+    title: "Tekstur Tebal & Empuk",
+    description:
+      "Irisan singkong tebal dengan tekstur empuk di setiap gigitan, memberikan sensasi makan yang lebih memuaskan.",
   },
 ];
 
