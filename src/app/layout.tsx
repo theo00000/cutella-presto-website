@@ -1,4 +1,5 @@
 import "./globals.css";
+import type { Metadata } from "next";
 
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 
@@ -12,9 +13,12 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
 });
 
-export const metadata = {
-  title: "Cutella Presto",
-  description: "Keripik Singkong Presto Khas Jember",
+export const metadata: Metadata = {
+  title: {
+    default: "Cutella Presto",
+    template: "%s | Cutella Presto",
+  },
+  description: "Keripik Singkong Presto Premium khas Jember.",
 };
 
 export default function RootLayout({
