@@ -1,12 +1,10 @@
 "use client";
 
+import { logout } from "@/actions/auth";
 import Link from "next/link";
 import {
   LayoutDashboard,
   Package,
-  Image,
-  Images,
-  Phone,
   Settings,
   LogOut,
 } from "lucide-react";
@@ -22,21 +20,7 @@ const menus = [
     href: "/admin/products",
     icon: Package,
   },
-  {
-    title: "Hero",
-    href: "/admin/hero",
-    icon: Image,
-  },
-  {
-    title: "Gallery",
-    href: "/admin/gallery",
-    icon: Images,
-  },
-  {
-    title: "Contact",
-    href: "/admin/contact",
-    icon: Phone,
-  },
+
   {
     title: "Settings",
     href: "/admin/settings",
@@ -61,21 +45,21 @@ export default function Sidebar() {
               href={menu.href}
               className="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-gray-100"
             >
-              <Icon size={18} />
 
               {menu.title}
             </Link>
           );
         })}
 
-        <Link
-          href="/admin/logout"
-          className="mt-10 flex items-center gap-3 rounded-lg px-3 py-2 text-red-600 hover:bg-red-50"
-        >
-          <LogOut size={18} />
-
-          Logout
-        </Link>
+<form action={logout} className="mt-10">
+  <button
+    type="submit"
+    className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-red-600 hover:bg-red-50"
+  >
+    <LogOut size={18} />
+    Logout
+  </button>
+</form>
       </nav>
     </aside>
   );

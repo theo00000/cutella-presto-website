@@ -2,67 +2,36 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { supabase } from "@/lib/supabase/client";
 
-export default function LoginPage() {
+export default function AdminLoginPage() {
   const router = useRouter();
-
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
-  async function handleLogin(e: React.FormEvent) {
-    e.preventDefault();
-
+  const login = async (event: React.FormEvent) => {
+    event.preventDefault();
     setLoading(true);
-
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-
+    const normalizedUsername = username.trim().toLowerCase();
+    const { error } = await supabase.auth.signInWithPassword({ email: `${normalizedUsername}@cutella.local`, password });
     setLoading(false);
-
-    if (error) {
-      alert(error.message);
-      return;
-    }
-
-    router.push("/admin/dashboard");
+    if (error) return toast.error(error.message);
+    router.replace("/admin");
     router.refresh();
-  }
+  };
 
   return (
-    <div className="flex min-h-screen items-center justify-center">
-      <form
-        onSubmit={handleLogin}
-        className="space-y-4 rounded-lg border p-6"
-      >
-        <h1 className="text-2xl font-bold">Login Admin</h1>
-
-        <input
-          type="email"
-          placeholder="Email"
-          className="w-80 border p-2"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-
-        <input
-          type="password"
-          placeholder="Password"
-          className="w-80 border p-2"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-
-        <button
-          className="w-full bg-black p-2 text-white"
-          disabled={loading}
-        >
-          {loading ? "Loading..." : "Login"}
-        </button>
+    <main className="grid min-h-screen place-items-center bg-[#FFF8EC] p-6">
+      <form onSubmit={login} className="w-full max-w-md rounded-3xl border border-[#E9DDC9] bg-white p-8 shadow-lg">
+        <div className="mb-8 flex items-center gap-3"><div className="grid h-12 w-12 place-items-center rounded-2xl bg-primary text-xl font-bold text-white">C</div><div><h1 className="text-xl font-bold">Cutella Presto</h1><p className="text-sm text-muted-foreground">Masuk ke Admin Dashboard</p></div></div>
+        <div className="space-y-5"><div><Label>Username</Label><Input required value={username} onChange={event => setUsername(event.target.value)} className="mt-2" /></div><div><Label>Password</Label><Input type="password" required value={password} onChange={event => setPassword(event.target.value)} className="mt-2" /></div><Button type="submit" disabled={loading} className="w-full">{loading ? "Memproses..." : "Masuk"}</Button></div>
       </form>
-    </div>
+    </main>
   );
 }

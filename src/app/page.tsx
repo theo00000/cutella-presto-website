@@ -13,6 +13,8 @@ import FloatingWA from "../components/FloatingWA";
 
 import { getProducts } from "@/lib/product-service";
 
+export const dynamic = "force-dynamic";
+
 export default async function Home() {
   const products = await getProducts();
 
