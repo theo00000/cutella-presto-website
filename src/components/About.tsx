@@ -1,11 +1,4 @@
 import Image from "next/image";
-import { Flame, Recycle, Sprout } from "lucide-react";
-
-const highlights = [
-  { icon: Sprout, label: "Singkong Lokal Jember" },
-  { icon: Flame, label: "Teknologi Presto" },
-  { icon: Recycle, label: "Zero Waste" },
-];
 
 export default function About() {
   return (
@@ -20,7 +13,7 @@ export default function About() {
         {/* IMAGE */}
 
         <div className="relative">
-          <div className="relative mx-auto aspect-square w-full max-w-110 overflow-hidden rounded-[36px] bg-[#FFF5E7] shadow-2xl sm:mx-0">
+          <div className="relative mx-auto aspect-square w-full max-w-110 overflow-hidden rounded-[36px] bg-[#FFF5E7] shadow-2xl ring-1 ring-black/5 sm:mx-0">
             <Image
               src="/owner-foto.jpeg"
               alt="Tentang Cutella"
@@ -50,32 +43,18 @@ export default function About() {
             Menghadirkan Keripik Singkong Berkualitas Sejak 2015
           </h2>
 
-          <p className="mt-8 leading-8 text-[#6F5A44] sm:leading-9">
-            Cutella Presto merupakan UMKM asal Jember yang memproduksi keripik
-            singkong menggunakan teknologi presto sehingga menghasilkan tekstur
-            yang lebih renyah, gurih, dan tetap alami.
-          </p>
+          <div className="mt-6 space-y-5">
+            <p className="leading-8 text-[#6F5A44] sm:leading-9">
+              Cutella Presto merupakan UMKM asal Jember yang memproduksi
+              keripik singkong menggunakan teknologi presto sehingga
+              menghasilkan tekstur yang lebih renyah, gurih, dan tetap alami.
+            </p>
 
-          <p className="mt-6 leading-8 text-[#6F5A44] sm:leading-9">
-            Kami menggunakan singkong pilihan dari petani lokal sebagai bentuk
-            dukungan terhadap pertanian daerah sekaligus menjaga kualitas produk
-            yang selalu segar. Ampas bekas cuci singkong diolah menjadi tepung
-            singkong, dan kulit singkong dijual kembali agar tidak ada yang
-            terbuang sia-sia.
-          </p>
-
-          <div className="mt-8 flex flex-wrap gap-4 sm:gap-6">
-            {highlights.map((item) => (
-              <div key={item.label} className="flex items-center gap-3">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#EDF5E2] text-[#55723E]">
-                  <item.icon className="h-5 w-5" strokeWidth={1.75} />
-                </span>
-
-                <span className="text-sm font-semibold text-[#3D2A18]">
-                  {item.label}
-                </span>
-              </div>
-            ))}
+            <p className="leading-8 text-[#6F5A44] sm:leading-9">
+              Kami menggunakan singkong pilihan dari petani lokal sebagai
+              bentuk dukungan terhadap pertanian daerah sekaligus menjaga
+              kualitas produk yang selalu segar.
+            </p>
           </div>
         </div>
       </div>

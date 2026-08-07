@@ -1,3 +1,5 @@
+import { Star } from "lucide-react";
+
 // Ulasan asli dari Google Business Profile Cutella Presto (dipaste manual oleh owner).
 // Nanti kalau sudah ada website admin, array ini tinggal diganti hasil fetch dari sana.
 const testimonials = [
@@ -80,6 +82,12 @@ export default function Testimonial() {
         <p className="mt-6 leading-8 text-(--text-muted)">
           Sebagian ulasan dari pelanggan Cutella Presto di Google.
         </p>
+
+        <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 shadow-sm">
+          <Star className="h-5 w-5 fill-[#E4B75B] text-[#E4B75B]" strokeWidth={1.75} />
+          <span className="font-bold text-(--text)">4.9</span>
+          <span className="text-(--text-muted)">Kepuasan Pelanggan</span>
+        </div>
       </div>
 
       {/* Mobile: plain swipeable strip, no animation — the infinite
