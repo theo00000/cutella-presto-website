@@ -1,4 +1,4 @@
-import { Leaf, Sprout, Flame, Sparkles, Cookie, Recycle } from "lucide-react";
+import { Leaf, Sprout, Flame, Sparkles, Cookie, Star } from "lucide-react";
 
 const features = [
   {
@@ -31,12 +31,6 @@ const features = [
     description:
       "Irisan singkong tebal dengan tekstur empuk di setiap gigitan, memberikan sensasi makan yang lebih memuaskan.",
   },
-  {
-    icon: Recycle,
-    title: "Zero Waste",
-    description:
-      "Ampas bekas cuci singkong diolah menjadi tepung singkong, dan kulit singkong dijual kembali agar tidak ada yang terbuang sia-sia.",
-  },
 ];
 
 export default function Feature() {
@@ -65,7 +59,7 @@ export default function Feature() {
 
         {/* Cards */}
 
-        <div className="mt-20 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-20 grid gap-8 sm:grid-cols-2 xl:grid-cols-5">
           {features.map((item) => (
             <div
               key={item.title}
@@ -75,14 +69,11 @@ export default function Feature() {
               bg-[#FFF8EC]
               p-8
               shadow-lg
-              ring-1
-              ring-black/5
               transition-all
               duration-300
-              hover:-translate-y-2
+              hover:-translate-y-3
               hover:bg-[#E4B75B]
               hover:shadow-2xl
-              hover:ring-transparent
               "
             >
               <div
@@ -94,17 +85,12 @@ export default function Feature() {
                 justify-center
                 rounded-3xl
                 bg-white
-                shadow-sm
+                text-4xl
                 transition
-                duration-300
                 group-hover:rotate-6
-                group-hover:scale-105
                 "
               >
-                <item.icon
-                  className="h-9 w-9 text-[#55723E]"
-                  strokeWidth={1.75}
-                />
+                <item.icon className="h-9 w-9 text-[#55723E]" strokeWidth={1.75} />
               </div>
 
               <h3
@@ -131,6 +117,39 @@ export default function Feature() {
               </p>
             </div>
           ))}
+        </div>
+
+        {/* Bottom Stats */}
+
+        <div className="mt-24 rounded-[40px] bg-linear-to-r from-[#3D2A18] to-[#5B3E29] p-10 text-white">
+          <div className="grid gap-10 text-center sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <h3 className="text-5xl font-bold text-[#E4B75B]">10+</h3>
+
+              <p className="mt-3 text-white/80">Tahun Pengalaman</p>
+            </div>
+
+            <div>
+              <h3 className="text-5xl font-bold text-[#E4B75B]">8</h3>
+
+              <p className="mt-3 text-white/80">Varian Rasa</p>
+            </div>
+
+            <div>
+              <h3 className="text-5xl font-bold text-[#E4B75B]">100%</h3>
+
+              <p className="mt-3 text-white/80">Tanpa Pengawet</p>
+            </div>
+
+            <div>
+              <h3 className="flex items-center justify-center gap-2 text-5xl font-bold text-[#E4B75B]">
+                <Star className="h-9 w-9 fill-[#E4B75B]" strokeWidth={1.75} />
+                4.9
+              </h3>
+
+              <p className="mt-3 text-white/80">Kepuasan Pelanggan</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
