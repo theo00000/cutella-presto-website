@@ -4,7 +4,6 @@ import Feature from "../components/Feature";
 import About from "../components/About";
 import Vision from "../components/Vision";
 import ProductSection from "../components/ProductSection";
-import Testimonial from "../components/Testimonial";
 import Timeline from "../components/Timeline";
 import CTA from "../components/CTA";
 import Contact from "../components/Contact";
@@ -51,8 +50,6 @@ export default async function Home() {
       <Vision />
 
       <ProductSection products={uiProducts} />
-
-      <Testimonial />
 
       <Timeline />
 

@@ -8,7 +8,7 @@ export default function ProductCard({ product }: { product: Product }) {
       group
       mx-auto
       w-full
-      lg:max-w-90
+      xl:max-w-[360px]
       overflow-hidden
       rounded-[34px]
       bg-white
@@ -49,7 +49,6 @@ export default function ProductCard({ product }: { product: Product }) {
           width={500}
           height={500}
           unoptimized={product.photo?.startsWith("https://") ?? false}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           className="
           h-64
           w-full
@@ -71,7 +70,7 @@ export default function ProductCard({ product }: { product: Product }) {
             text-2xl
             font-bold
             text-[#3D2A18]
-            jakarta
+            jakarta-font
             "
           >
             {product.name}

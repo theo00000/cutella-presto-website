@@ -7,7 +7,7 @@ export default function Vision() {
             Visi & Misi
           </span>
 
-          <h2 className="mt-6 text-5xl font-bold text-[#3D2A18] jakarta">
+          <h2 className="mt-6 text-5xl font-bold text-[#3D2A18] jakarta-font">
             Komitmen Kami
           </h2>
         </div>

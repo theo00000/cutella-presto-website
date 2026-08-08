@@ -3,27 +3,28 @@ import Image from "next/image";
 export default function Footer() {
   return (
     <footer className="mt-24 bg-[#2F2118] text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:grid-cols-2 sm:px-6 sm:gap-12 py-16 md:grid-cols-4">
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 py-16 md:grid-cols-4">
         {/* Logo */}
 
-        <div className="sm:col-span-2 md:col-span-1">
-          <a href="#beranda" className="group mb-5 flex items-center gap-3">
-            <Image
-              src="/logo-cutella-presto-website.png"
-              alt="Cutella"
-              width={56}
-              height={56}
-              className="transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3"
-            />
+        <div>
+          <div className="mb-5 flex items-center gap-3">
+            <div className="rounded-2xl bg-[#E4B75B] p-3">
+              <Image
+                src="/logo-cutella-presto-website.svg"
+                alt="logo"
+                width={30}
+                height={30}
+              />
+            </div>
 
             <div>
               <h2 className="text-xl font-bold">Cutella Presto</h2>
 
               <p className="text-sm text-gray-300">Keripik Singkong Premium</p>
             </div>
-          </a>
+          </div>
 
-          <p className="max-w-sm leading-7 text-gray-300">
+          <p className="leading-7 text-gray-300">
             UMKM lokal Jember yang memproduksi keripik singkong presto
             berkualitas sejak tahun 2015 dengan bahan alami tanpa pengawet.
           </p>
@@ -32,26 +33,26 @@ export default function Footer() {
         {/* Menu */}
 
         <div>
-          <h3 className="mb-5 border-l-2 border-[#E4B75B] pl-3 text-lg font-semibold">Menu</h3>
+          <h3 className="mb-5 text-lg font-semibold">Menu</h3>
 
           <div className="space-y-3">
-            <a href="#beranda" className="block text-gray-300 transition hover:translate-x-1 hover:text-[#E4B75B]">
+            <a href="#beranda" className="block hover:text-[#E4B75B]">
               Beranda
             </a>
 
-            <a href="#tentang" className="block text-gray-300 transition hover:translate-x-1 hover:text-[#E4B75B]">
+            <a href="#tentang" className="block hover:text-[#E4B75B]">
               Tentang
             </a>
 
-            <a href="#produk" className="block text-gray-300 transition hover:translate-x-1 hover:text-[#E4B75B]">
+            <a href="#produk" className="block hover:text-[#E4B75B]">
               Produk
             </a>
 
-            <a href="#perjalanan" className="block text-gray-300 transition hover:translate-x-1 hover:text-[#E4B75B]">
+            <a href="#perjalanan" className="block hover:text-[#E4B75B]">
               Perjalanan
             </a>
 
-            <a href="#kontak" className="block text-gray-300 transition hover:translate-x-1 hover:text-[#E4B75B]">
+            <a href="#kontak" className="block hover:text-[#E4B75B]">
               Kontak
             </a>
           </div>
@@ -60,7 +61,7 @@ export default function Footer() {
         {/* Kontak */}
 
         <div>
-          <h3 className="mb-5 border-l-2 border-[#E4B75B] pl-3 text-lg font-semibold">Kontak</h3>
+          <h3 className="mb-5 text-lg font-semibold">Kontak</h3>
 
           <div className="space-y-4 text-gray-300">
             <p>
@@ -78,39 +79,39 @@ export default function Footer() {
         {/* Sosial */}
 
         <div>
-          <h3 className="mb-5 border-l-2 border-[#E4B75B] pl-3 text-lg font-semibold">Ikuti Kami</h3>
+          <h3 className="mb-5 text-lg font-semibold">Ikuti Kami</h3>
 
           <div className="space-y-3">
             <a
               href="https://instagram.com/cutellapresto"
               target="_blank"
-              className="flex items-center gap-2 text-gray-300 transition hover:translate-x-1 hover:text-[#E4B75B]"
+              className="block hover:text-[#E4B75B]"
             >
-              📸 Instagram
+              Instagram
             </a>
 
             <a
               href="https://facebook.com/cutellapresto"
               target="_blank"
-              className="flex items-center gap-2 text-gray-300 transition hover:translate-x-1 hover:text-[#E4B75B]"
+              className="block hover:text-[#E4B75B]"
             >
-              📘 Facebook
+              Facebook
             </a>
 
             <a
               href="https://www.tiktok.com/@cutellapresto"
               target="_blank"
-              className="flex items-center gap-2 text-gray-300 transition hover:translate-x-1 hover:text-[#E4B75B]"
+              className="block hover:text-[#E4B75B]"
             >
-              🎵 TikTok
+              TikTok
             </a>
 
             <a
               href="https://wa.me/6281325765400"
               target="_blank"
-              className="flex items-center gap-2 text-gray-300 transition hover:translate-x-1 hover:text-[#E4B75B]"
+              className="block hover:text-[#E4B75B]"
             >
-              💬 WhatsApp
+              WhatsApp
             </a>
           </div>
         </div>
@@ -119,7 +120,7 @@ export default function Footer() {
       {/* Bottom */}
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-center text-sm text-gray-400 sm:px-6 md:flex-row md:text-left">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 sm:px-6 py-6 text-sm text-gray-400 md:flex-row">
           <p>
             © {new Date().getFullYear()} Cutella Presto. All Rights Reserved.
           </p>

@@ -24,7 +24,7 @@ export const defaultProducts: Product[] = [
     bestSeller: true,
     badge: "Produk Unggulan",
     flavor: "Original",
-    photo: "/Produk/cutella_original.jpg",
+    photo: "/Produk/cutella_original.jpeg",
     tokpedLink: "https://tk.tokopedia.com/ZS42fTpGn/",
   },
   {
@@ -36,7 +36,7 @@ export const defaultProducts: Product[] = [
     price500: "Rp26.000",
     badge: "Manis",
     flavor: "Manis",
-    photo: "/Produk/cutella_manis.jpg",
+    photo: "/Produk/cutella_manis.jpeg",
     tokpedLink: "https://tk.tokopedia.com/ZS42fTpGn/",
   },
   {
@@ -47,7 +47,7 @@ export const defaultProducts: Product[] = [
     price250: "Rp14.000",
     price500: "Rp26.000",
     flavor: "Balado",
-    photo: "/Produk/cutella_balado.jpg",
+    photo: "/Produk/cutella_balado.png",
     tokpedLink: "https://tk.tokopedia.com/ZS42fTpGn/",
   },
   {
@@ -60,7 +60,7 @@ export const defaultProducts: Product[] = [
     bestSeller: true,
     badge: "Produk Unggulan",
     flavor: "Keju",
-    photo: "/Produk/cutella_keju.jpg",
+    photo: "/Produk/cutella_keju.png",
     tokpedLink: "https://tk.tokopedia.com/ZS42fTpGn/",
   },
   {
@@ -73,7 +73,7 @@ export const defaultProducts: Product[] = [
     bestSeller: true,
     badge: "Produk Unggulan",
     flavor: "Sapi Panggang",
-    photo: "/Produk/cutella_sapi panggang.jpg",
+    photo: "/Produk/cutella_sapi panggang.jpeg",
     tokpedLink: "https://tk.tokopedia.com/ZS42fTpGn/",
   },
   {
@@ -86,7 +86,7 @@ export const defaultProducts: Product[] = [
     bestSeller: true,
     badge: "Produk Unggulan",
     flavor: "Jagung Bakar",
-    photo: "/Produk/cutella_jagung bakar.jpg",
+    photo: "/Produk/cutella_jagung bakar.png",
     tokpedLink: "https://tk.tokopedia.com/ZS42fTpGn/",
   },
   {
@@ -97,7 +97,7 @@ export const defaultProducts: Product[] = [
     price250: "Rp14.000",
     price500: "Rp26.000",
     flavor: "Jagung Manis",
-    photo: "/Produk/cutella_jagung manis.jpg",
+    photo: "/Produk/cutella_jagung manis.png",
     tokpedLink: "https://tk.tokopedia.com/ZS42fTpGn/",
   },
   {
@@ -108,7 +108,7 @@ export const defaultProducts: Product[] = [
     price250: "Rp16.000",
     price500: null,
     flavor: "Coklat",
-    photo: "/Produk/cutella_coklat.jpg",
+    photo: "/Produk/cutella_coklat.png",
     tokpedLink: "https://tk.tokopedia.com/ZS42fTpGn/",
   },
 ];
