@@ -73,15 +73,15 @@ export async function updateProduct(
         ? null
         : Number(price500Value);
 
-    const updateData: Record<string, string | number | boolean | null> = {
-      name: String(formData.get("name") ?? ""),
-      description: String(formData.get("description") ?? ""),
+    const updateData: any = {
+      name: formData.get("name"),
+      description: formData.get("description"),
       price250: Number(formData.get("price250")),
       price500,
-      flavor: String(formData.get("flavor") ?? ""),
-      badge: String(formData.get("badge") ?? ""),
+      flavor: formData.get("flavor"),
+      badge: formData.get("badge"),
       best_seller: formData.get("best_seller") === "on",
-      tokped_link: String(formData.get("tokped_link") ?? ""),
+      tokped_link: formData.get("tokped_link"),
     };
 
     // Update foto hanya jika memilih foto baru

@@ -1,7 +1,6 @@
-import { createClient } from "@/lib/supabase/server";
+import { supabase } from "@/lib/supabase";
 
 export default async function TestPage() {
-  const supabase = await createClient();
   const { data, error } = await supabase
     .from("products")
     .select("*");

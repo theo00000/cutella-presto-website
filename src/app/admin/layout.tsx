@@ -1,20 +1,22 @@
-import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import Sidebar from "@/components/admin/Sidebar";
+import Header from "@/components/admin/Header";
 
-export default async function AdminLayout({
+export default function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const supabase = await createClient();
+  return (
+    <div className="flex h-screen">
+      <Sidebar />
 
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
+      <div className="flex flex-1 flex-col">
+        <Header />
 
-  if (!session) {
-    redirect("/admin/login");
-  }
-
-  return children;
+        <main className="flex-1 overflow-auto p-6 bg-gray-50">
+          {children}
+        </main>
+      </div>
+    </div>
+  );
 }
