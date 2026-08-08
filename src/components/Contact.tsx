@@ -3,10 +3,6 @@ export default function Contact() {
     <section id="kontak" className="bg-(--surface) py-24">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2">
         <div className="space-y-8">
-          <span className="rounded-full bg-[#EDF5E2] px-5 py-2 font-semibold text-[#55723E]">
-            Kontak
-          </span>
-
           <h2 className="mt-6 text-5xl font-bold text-(--text)">
             Hubungi Kami
           </h2>

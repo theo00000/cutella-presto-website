@@ -7,28 +7,18 @@ export default function Hero() {
   return (
     <section
       id="beranda"
-      className="relative overflow-hidden bg-[var(--surface)] pt-20 pb-20 sm:pt-24 sm:pb-24"
+      className="relative overflow-hidden bg-(--surface) pt-20 pb-20 sm:pt-24 sm:pb-24"
     >
       {/* Background */}
 
-      <div className="absolute -left-24 top-0 h-72 w-72 rounded-full bg-[#F8E3B7] blur-3xl opacity-70 sm:-left-32 sm:h-96 sm:w-96" />
-
-      <div className="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-[#E4F0D5] blur-3xl opacity-60 sm:-right-32 sm:h-26 sm:w-26" />
+      <div className="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-[#E4F0D5] blur-3xl opacity-60 sm:-right-32 sm:h-96 sm:w-96" />
 
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr]">
         {/* LEFT */}
 
         <div className="space-y-8">
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#EDF5E2] px-4 py-2 text-sm font-semibold text-[#55723E]">
-            <span className="h-2 w-2 rounded-full bg-[#6B8E4E]" />
-            Sejak 2015 • UMKM Jember
-          </span>
-
           <div className="max-w-2xl">
-            <h1
-              className="text-5xl font-bold leading-tight text-[#3D2A18] sm:text-6xl"
-              style={{ fontFamily: "var(--font-jakarta)" }}
-            >
+            <h1 className="jakarta text-5xl font-bold leading-tight text-(--text) sm:text-6xl">
               Keripik Singkong Presto
               <br />
               <span className="text-(--primary)">Renyah, Gurih, & Alami</span>
@@ -45,64 +35,54 @@ export default function Hero() {
             <a
               href={wa}
               target="_blank"
-              className="inline-flex min-w-45 items-center justify-center rounded-full bg-(--accent) px-8 py-4 text-center font-semibold text-(--text) shadow-xl transition hover:-translate-y-1 hover:bg-[#d8a746]"
+              rel="noopener noreferrer"
+              className="inline-flex min-w-45 items-center justify-center rounded-full bg-(--accent) px-8 py-4 text-center font-semibold text-(--text) shadow-xl transition hover:-translate-y-1 hover:bg-(--primary) active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent) focus-visible:ring-offset-2"
             >
               Pesan Sekarang
             </a>
 
             <a
               href="#produk"
-              className="inline-flex min-w-45 items-center justify-center rounded-full border border-[#D6C4AE] bg-white px-8 py-4 text-center font-semibold text-(--text) transition hover:border-(--accent)"
+              className="inline-flex min-w-45 items-center justify-center rounded-full border border-(--border) bg-white px-8 py-4 text-center font-semibold text-(--text) transition hover:border-(--accent) hover:text-(--primary) active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent) focus-visible:ring-offset-2"
             >
               Lihat Produk
             </a>
-          </div>
-
-          <div className="mt-14 grid gap-4 sm:grid-cols-3">
-            {[
-              { value: "10+", label: "Tahun Pengalaman" },
-              { value: "8", label: "Varian Rasa" },
-              { value: "100%", label: "Tanpa Pengawet" },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="rounded-3xl border border-(--border) bg-white/80 px-6 py-5 shadow-sm"
-              >
-                <h2 className="text-3xl font-bold text-(--primary)">
-                  {item.value}
-                </h2>
-                <p className="mt-2 text-sm text-(--text-muted)">{item.label}</p>
-              </div>
-            ))}
           </div>
         </div>
 
         {/* RIGHT */}
 
-        <div className="relative">
-          <div className="absolute -top-8 -right-8 rounded-3xl bg-white p-5 shadow-xl">
-            <p className="text-sm font-semibold text-[#3D2A18]">
+        <div className="relative mx-auto w-full max-w-md">
+          <div className="absolute -top-2 -right-2 rounded-2xl bg-white p-3 shadow-xl sm:-top-8 sm:-right-8 sm:rounded-3xl sm:p-5 z-20">
+            <p className="text-xs font-semibold text-(--text) sm:text-sm">
               ⭐ Best Seller
             </p>
 
-            <p className="mt-2 text-2xl font-bold text-[#D7A93C]">Original</p>
+            <p className="mt-1 text-lg font-bold text-(--primary) sm:mt-2 sm:text-2xl">
+              Original
+            </p>
           </div>
 
-          <div className="overflow-hidden rounded-[40px] bg-[#FFF5E7] shadow-2xl">
+          <div className="aspect-2/3 w-full overflow-hidden rounded-[40px] bg-(--surface) shadow-2xl">
             <Image
-              src="/hero-product.svg"
-              alt="Cutella"
-              width={700}
-              height={700}
+              src="/hero-product.png"
+              alt="Kemasan Cutella Presto Original"
+              width={1024}
+              height={1536}
               priority
-              className="h-80 w-full object-cover transition duration-500 hover:scale-105 sm:h-[420px]"
+              sizes="(min-width: 768px) 448px, 100vw"
+              className="h-full w-full object-cover transition duration-500 hover:scale-105"
             />
           </div>
 
-          <div className="absolute -bottom-8 left-6 rounded-3xl bg-white p-5 shadow-xl sm:left-8 sm:p-6">
-            <p className="text-sm text-[#777]">Diproduksi Menggunakan</p>
+          <div className="absolute -bottom-4 left-4 rounded-2xl bg-white p-3 shadow-xl sm:-bottom-8 sm:left-8 sm:rounded-3xl sm:p-6">
+            <p className="text-xs text-(--text-muted) sm:text-sm">
+              Diproduksi Menggunakan
+            </p>
 
-            <h3 className="mt-1 font-bold text-[#3D2A18]">Teknologi Presto</h3>
+            <p className="mt-1 text-sm font-bold text-(--text) sm:text-base">
+              Teknologi Presto
+            </p>
           </div>
         </div>
       </div>

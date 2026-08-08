@@ -8,10 +8,6 @@ export default function ProductSection() {
     <section id="produk" className="bg-(--surface) py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="rounded-full bg-[#EDF5E2] px-5 py-2 font-semibold text-[#55723E]">
-            Produk Kami
-          </span>
-
           <h2 className="mt-6 text-5xl font-bold text-[#3D2A18]">
             Pilihan Varian Favorit
           </h2>

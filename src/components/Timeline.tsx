@@ -26,10 +26,6 @@ export default function Timeline() {
     <section id="perjalanan" className="bg-white py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="text-center">
-          <span className="rounded-full bg-[#EDF5E2] px-5 py-2 font-semibold text-[#55723E]">
-            Perjalanan Kami
-          </span>
-
           <h2 className="mt-6 text-4xl font-bold text-[#3D2A18] sm:text-5xl">
             Dari UMKM Hingga Dipercaya Banyak Pelanggan
           </h2>

@@ -3,10 +3,6 @@ export default function Vision() {
     <section className="bg-[#FFF8EC] py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="text-center">
-          <span className="rounded-full bg-[#EDF5E2] px-5 py-2 font-semibold text-[#55723E]">
-            Visi & Misi
-          </span>
-
           <h2 className="mt-6 text-5xl font-bold text-[#3D2A18] jakarta-font">
             Komitmen Kami
           </h2>
