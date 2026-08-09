@@ -1,32 +1,7 @@
-import "./globals.css";
-
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-});
-
-export const metadata = {
-  title: "Cutella Presto",
-  description: "Keripik Singkong Presto Khas Jember",
-};
-
-export default function RootLayout({
+export default function PublicLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <html lang="id">
-      <body className={`${inter.variable} ${jakarta.variable} antialiased`}>
-        {children}
-      </body>
-    </html>
-  );
+  return children;
 }

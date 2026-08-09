@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Product } from "@/lib/product-data";
+import type { Product } from "./ProductSection";
 
 export default function ProductCard({ product }: { product: Product }) {
   return (
