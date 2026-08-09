@@ -36,6 +36,8 @@ export async function updateSession(request: NextRequest) {
   const isAdminApiRoute = request.nextUrl.pathname.startsWith("/api/");
   const isLoginRoute = request.nextUrl.pathname === "/admin/login";
   const isSetupRoute = request.nextUrl.pathname === "/admin/setup";
+  // Cuma cocok path+method, BUKAN penanda "belum ada admin" - request PUT ke sini
+  // tetap divalidasi ulang (secret + ownership) di dalam pengaturan/route.ts.
   const isInitialSetupRequest = request.nextUrl.pathname === "/api/pengaturan" && request.method === "PUT";
 
   const publicReadEndpoints = new Set(["/api/profile", "/api/products", "/api/visi", "/api/misi", "/api/testimoni"]);

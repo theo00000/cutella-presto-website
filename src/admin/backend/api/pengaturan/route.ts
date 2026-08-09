@@ -1,7 +1,16 @@
+import { timingSafeEqual } from "crypto";
+
 import { NextResponse } from "next/server";
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 
 import { createAdminClient, createClient } from "@/admin/backend/lib/supabase/server";
+
+/** Constant-time string compare so a secret can't be guessed via response-timing. */
+function safeEqual(a: string, b: string) {
+  const bufA = Buffer.from(a);
+  const bufB = Buffer.from(b);
+  return bufA.length === bufB.length && timingSafeEqual(bufA, bufB);
+}
 
 export async function GET() {
   const { data, error } = await createAdminClient()
@@ -24,15 +33,18 @@ export async function PUT(request: Request) {
   if (currentError) return NextResponse.json({ error: currentError.message }, { status: 500 });
 
   let authUserId = current.auth_user_id as string | null;
+  const isClaimingFirstAdmin = !authUserId;
   const sessionClient = await createClient();
   const { data: { user } } = await sessionClient.auth.getUser();
 
   // Setup pertama boleh dilakukan tanpa sesi, tapi harus tahu ADMIN_SETUP_SECRET
   // (di-set di env server) supaya orang lain tidak bisa balapan klaim akun admin
-  // pertama sebelum pemilik sebenarnya sempat setup.
-  if (!authUserId) {
+  // pertama sebelum pemilik sebenarnya sempat setup. Klaim akhirnya tetap
+  // divalidasi ulang secara atomic di bawah (lihat isClaimingFirstAdmin),
+  // soalnya tahu secret doang tidak mencegah dua request nyaris bersamaan.
+  if (isClaimingFirstAdmin) {
     const setupSecret = process.env.ADMIN_SETUP_SECRET;
-    if (!setupSecret || body.setup_secret !== setupSecret) {
+    if (!setupSecret || !safeEqual(body.setup_secret ?? "", setupSecret)) {
       return NextResponse.json({ error: "Kode setup salah atau belum dikonfigurasi di server." }, { status: 403 });
     }
   }
@@ -70,11 +82,24 @@ export async function PUT(request: Request) {
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
-  const { data, error } = await supabase
+  let writeQuery = supabase
     .from("site_settings")
-    .upsert({ id: "default", admin_name: body.admin_name, admin_username: username, admin_avatar_url: body.admin_avatar_url, auth_user_id: authUserId, updated_at: new Date().toISOString() })
-    .select("admin_name, admin_username, admin_avatar_url, auth_user_id")
-    .single();
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    .update({ admin_name: body.admin_name, admin_username: username, admin_avatar_url: body.admin_avatar_url, auth_user_id: authUserId, updated_at: new Date().toISOString() })
+    .eq("id", "default");
+
+  // Klaim slot admin pertama cuma boleh sukses kalau belum ada yang menang
+  // duluan sejak pengecekan di atas (dua request first-setup nyaris bersamaan).
+  if (isClaimingFirstAdmin) writeQuery = writeQuery.is("auth_user_id", null);
+
+  const { data, error } = await writeQuery.select("admin_name, admin_username, admin_avatar_url, auth_user_id").single();
+
+  if (error) {
+    if (isClaimingFirstAdmin && error.code === "PGRST116") {
+      // Kalah race: bersihkan akun Supabase Auth yang baru dibuat biar tidak nyangkut.
+      await supabase.auth.admin.deleteUser(authUserId!);
+      return NextResponse.json({ error: "Akun admin sudah diklaim orang lain barusan. Silakan masuk." }, { status: 409 });
+    }
+    return NextResponse.json({ error: error.message }, { status: 500 });
+  }
   return NextResponse.json(data);
 }
