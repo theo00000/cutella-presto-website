@@ -6,6 +6,7 @@ import About from "../../components/(public)/About";
 import Vision from "../../components/(public)/Vision";
 import ProductSection from "../../components/(public)/ProductSection";
 import Timeline from "../../components/(public)/Timeline";
+import Ulasan from "../../components/(public)/Ulasan";
 import CTA from "../../components/(public)/CTA";
 import Contact from "../../components/(public)/Contact";
 import Footer from "../../components/(public)/Footer";
@@ -26,6 +27,8 @@ export default function Home() {
       <ProductSection />
 
       <Timeline />
+
+      <Ulasan />
 
       <CTA />
 
