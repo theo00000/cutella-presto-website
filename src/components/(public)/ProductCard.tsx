@@ -7,7 +7,9 @@ export default function ProductCard({ product }: { product: Product }) {
       className="
       group
       mx-auto
+      flex
       w-full
+      flex-col
       xl:max-w-[360px]
       overflow-hidden
       rounded-[34px]
@@ -63,7 +65,7 @@ export default function ProductCard({ product }: { product: Product }) {
 
       {/* CONTENT */}
 
-      <div className="space-y-5 p-6 sm:p-7">
+      <div className="flex flex-1 flex-col gap-5 p-6 sm:p-7">
         <div>
           <h3
             className="
@@ -131,6 +133,7 @@ export default function ProductCard({ product }: { product: Product }) {
           href={`https://wa.me/6281325765400?text=Saya ingin memesan ${product.name}`}
           target="_blank"
           className="
+          mt-auto
           flex
           justify-center
           rounded-full
