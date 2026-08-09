@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server";
 
+import { requireAdmin } from "@/admin/backend/lib/admin-auth";
 import { createAdminClient } from "@/admin/backend/lib/supabase/server";
 
 export async function POST(request: Request) {
+  const authorization = await requireAdmin();
+  if ("error" in authorization) return authorization.error;
+
   const body = await request.json() as { ids?: unknown };
   if (!Array.isArray(body.ids) || !body.ids.every((id) => typeof id === "string")) {
     return NextResponse.json({ error: "Urutan misi tidak valid." }, { status: 400 });

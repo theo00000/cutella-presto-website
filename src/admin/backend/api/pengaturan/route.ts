@@ -14,7 +14,7 @@ export async function GET() {
 }
 
 export async function PUT(request: Request) {
-  const body = await request.json() as { admin_name?: string; admin_username?: string; admin_avatar_url?: string; current_password?: string; new_password?: string; confirm_password?: string };
+  const body = await request.json() as { admin_name?: string; admin_username?: string; admin_avatar_url?: string; current_password?: string; new_password?: string; confirm_password?: string; setup_secret?: string };
   const supabase = createAdminClient();
   const { data: current, error: currentError } = await supabase
     .from("site_settings")
@@ -27,8 +27,18 @@ export async function PUT(request: Request) {
   const sessionClient = await createClient();
   const { data: { user } } = await sessionClient.auth.getUser();
 
-  // Setup pertama boleh dilakukan tanpa sesi. Setelah akun ada, hanya pemilik
-  // akun tersebut yang boleh mengubah profil atau kredensialnya.
+  // Setup pertama boleh dilakukan tanpa sesi, tapi harus tahu ADMIN_SETUP_SECRET
+  // (di-set di env server) supaya orang lain tidak bisa balapan klaim akun admin
+  // pertama sebelum pemilik sebenarnya sempat setup.
+  if (!authUserId) {
+    const setupSecret = process.env.ADMIN_SETUP_SECRET;
+    if (!setupSecret || body.setup_secret !== setupSecret) {
+      return NextResponse.json({ error: "Kode setup salah atau belum dikonfigurasi di server." }, { status: 403 });
+    }
+  }
+
+  // Setelah akun ada, hanya pemilik akun tersebut yang boleh mengubah profil
+  // atau kredensialnya.
   if (authUserId && user?.id !== authUserId) {
     return NextResponse.json({ error: "Anda tidak berwenang mengubah pengaturan admin." }, { status: 401 });
   }

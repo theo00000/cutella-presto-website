@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { supabase } from "@/admin/backend/lib/supabase/client";
+import { getSupabaseClient } from "@/admin/backend/lib/supabase/client";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -19,7 +19,7 @@ export default function AdminLoginPage() {
     event.preventDefault();
     setLoading(true);
     const normalizedUsername = username.trim().toLowerCase();
-    const { error } = await supabase.auth.signInWithPassword({ email: `${normalizedUsername}@cutella.local`, password });
+    const { error } = await getSupabaseClient().auth.signInWithPassword({ email: `${normalizedUsername}@cutella.local`, password });
     setLoading(false);
     if (error) return toast.error(error.message);
     router.replace("/admin");

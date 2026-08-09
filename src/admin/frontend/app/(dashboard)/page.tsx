@@ -25,7 +25,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator, DropdownMenuLabel } from '@/components/ui/dropdown-menu'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog'
-import { supabase } from '@/admin/backend/lib/supabase/client'
+import { getSupabaseClient } from '@/admin/backend/lib/supabase/client'
 
 type Product = {
   id: string; nama: string; deskripsi: string; harga250: number; harga500: number; stok: number
@@ -92,7 +92,7 @@ const App = () => {
   useEffect(() => { api<typeof profile>('pengaturan').then(setProfile).catch(() => undefined) }, [])
 
   const handleLogout = async () => {
-    const { error } = await supabase.auth.signOut()
+    const { error } = await getSupabaseClient().auth.signOut()
     if (error) return toast.error(error.message)
     toast.success('Logout berhasil')
     router.replace('/admin/login')

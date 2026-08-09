@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { requireAdmin } from "@/admin/backend/lib/admin-auth";
 import { createAdminClient } from "@/admin/backend/lib/supabase/server";
 
 type DatabaseProduct = {
@@ -60,6 +61,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const authorization = await requireAdmin();
+  if ("error" in authorization) return authorization.error;
+
   const body = await request.json() as Record<string, unknown>;
   const supabase = createAdminClient();
   const { data, error } = await supabase

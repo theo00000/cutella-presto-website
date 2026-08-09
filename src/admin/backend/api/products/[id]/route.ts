@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { requireAdmin } from "@/admin/backend/lib/admin-auth";
 import { createAdminClient } from "@/admin/backend/lib/supabase/server";
 
 type Context = { params: Promise<{ id: string }> };
@@ -17,6 +18,9 @@ const toProductUpdate = (body: Record<string, unknown>) => ({
 });
 
 export async function PUT(request: Request, { params }: Context) {
+  const authorization = await requireAdmin();
+  if ("error" in authorization) return authorization.error;
+
   const { id } = await params;
   const body = await request.json() as Record<string, unknown>;
   const supabase = createAdminClient();
@@ -30,6 +34,9 @@ export async function PUT(request: Request, { params }: Context) {
 }
 
 export async function DELETE(_: Request, { params }: Context) {
+  const authorization = await requireAdmin();
+  if ("error" in authorization) return authorization.error;
+
   const { id } = await params;
   const supabase = createAdminClient();
   const { error } = await supabase.from("products").delete().eq("id", id);

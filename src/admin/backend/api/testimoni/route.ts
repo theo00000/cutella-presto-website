@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { requireAdmin } from "@/admin/backend/lib/admin-auth";
 import { createAdminClient, createClient } from "@/admin/backend/lib/supabase/server";
 
 export async function GET() {
@@ -14,6 +15,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const authorization = await requireAdmin();
+  if ("error" in authorization) return authorization.error;
+
   const body = await request.json();
   const { data, error } = await createAdminClient().from("testimoni").insert(body).select().single();
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });

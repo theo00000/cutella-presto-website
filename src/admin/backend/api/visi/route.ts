@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { requireAdmin } from "@/admin/backend/lib/admin-auth";
 import { createAdminClient } from "@/admin/backend/lib/supabase/server";
 
 export async function GET() {
@@ -10,6 +11,9 @@ export async function GET() {
 }
 
 export async function PUT(request: Request) {
+  const authorization = await requireAdmin();
+  if ("error" in authorization) return authorization.error;
+
   const body = await request.json() as { isi?: unknown };
 
   if (typeof body.isi !== "string") {
