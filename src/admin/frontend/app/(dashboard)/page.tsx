@@ -6,11 +6,11 @@ import { useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { toast } from 'sonner'
 import {
-  LayoutDashboard, Package, Eye, Route as RouteIcon, Image as ImageIcon,
-  MessageSquareQuote, HelpCircle, Phone, Settings, Bell, LogOut, Search,
-  Plus, Edit3, Trash2, Info, Sun, Moon, Star, GripVertical, ChevronLeft,
+  LayoutDashboard, Package, Eye, Image as ImageIcon,
+  MessageSquareQuote, Settings, LogOut, Search,
+  Plus, Edit3, Trash2, Info, Star, GripVertical, ChevronLeft,
   ChevronRight, Filter, Upload, Save, RotateCcw, ExternalLink, TrendingUp,
-  Sparkles, Menu, EyeOff,
+  Menu, EyeOff,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -34,11 +34,7 @@ type Product = {
 }
 type Stats = { total: number; bestSeller: number }
 type Misi = { id: string; isi: string }
-type Timeline = { id: string; tahun: string; judul: string; deskripsi: string }
-type GalleryItem = { id: string; gambar: string; caption: string }
 type Testimonial = { id: string; nama: string; kota: string; rating: number; isi: string; foto: string; aktif: boolean }
-type Faq = { id: string; pertanyaan: string; jawaban: string }
-type Contact = { alamat: string; whatsapp: string; email: string; instagram: string; facebook: string; tiktok: string; mapsEmbed: string }
 type SiteProfile = { title: string; description: string; companyInfo: string; imageUrl: string; imageAlt: string; foundedYear: string }
 type ApiOptions = Omit<RequestInit, 'body'> & { body?: unknown }
 
@@ -82,13 +78,9 @@ const MENU = [
 const App = () => {
   const router = useRouter()
   const [active, setActive] = useState('dashboard')
-  const [dark, setDark] = useState(false)
-  const [sidebarOpen, setSidebarOpen] = useState(true)
+  const [sidebarOpen, setSidebarOpen] = useState(false)
   const [profile, setProfile] = useState({ admin_name: 'Admin Cutella', admin_avatar_url: '' })
 
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', dark)
-  }, [dark])
   useEffect(() => { api<typeof profile>('pengaturan').then(setProfile).catch(() => undefined) }, [])
 
   const handleLogout = async () => {
@@ -102,61 +94,56 @@ const App = () => {
   return (
     <div className="min-h-screen bg-[#FFF9F2] text-[#3D2A18]">
       <div className="flex">
-        <AnimatePresence>
-          {sidebarOpen && (
-            <motion.aside
-              initial={{ x: -280, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              exit={{ x: -280, opacity: 0 }}
-              transition={{ type: 'spring', stiffness: 260, damping: 30 }}
-              className="fixed lg:sticky top-0 left-0 h-screen w-[300px] border-r border-[#E9DDC9] bg-[#FFFCF7] z-40 flex flex-col shadow-[12px_0_40px_-28px_rgba(61,42,24,0.3)]"
-            >
-              <div className="border-b border-[#E9DDC9] bg-[radial-gradient(circle_at_top_left,_#FFF1CC,_transparent_58%)] p-6">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#D7A93C] to-[#7A5331] text-lg font-bold text-white shadow-lg shadow-[#7A5331]/30">C</div>
-                  <div>
-                    <div className="font-bold text-base leading-tight">Cutella Presto</div>
-                    <div className="text-xs text-muted-foreground">Admin Dashboard</div>
-                  </div>
-                </div>
+        {sidebarOpen && (
+          <div
+            className="fixed inset-0 z-35 bg-black/40 lg:hidden"
+            onClick={() => setSidebarOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+
+        <aside
+          className={`fixed top-0 left-0 z-40 flex h-screen w-[280px] flex-col border-r border-[#E9DDC9] bg-[#FFFCF7] shadow-[12px_0_40px_-28px_rgba(61,42,24,0.3)] transition-transform duration-300 ease-out lg:sticky lg:w-[300px] lg:translate-x-0 ${
+            sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
+        >
+          <div className="border-b border-[#E9DDC9] bg-[radial-gradient(circle_at_top_left,_#FFF1CC,_transparent_58%)] p-6">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#D7A93C] to-[#7A5331] text-lg font-bold text-white shadow-lg shadow-[#7A5331]/30">C</div>
+              <div>
+                <div className="font-bold text-base leading-tight">Cutella Presto</div>
+                <div className="text-xs text-muted-foreground">Admin Dashboard</div>
               </div>
-              <nav className="flex-1 space-y-2 overflow-y-auto p-4">
-                <p className="px-4 pb-2 pt-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#A27A42]">Menu utama</p>
-                {MENU.map((item) => {
-                  const Icon = item.icon
-                  const isActive = active === item.key
-                  return (
-                    <button
-                      key={item.key}
-                      onClick={() => setActive(item.key)}
-                      className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-base font-semibold transition-all ${
-                        isActive
-                          ? 'bg-[#3D2A18] text-[#FFF9F2] shadow-md shadow-[#3D2A18]/20'
-                          : 'text-[#6F5A44] hover:bg-[#FFF1D7] hover:text-[#3D2A18]'
-                      }`}
-                    >
-                      <Icon className="w-[18px] h-[18px]" />
-                      <span>{item.label}</span>
-                    </button>
-                  )
-                })}
-              </nav>
-              <div className="p-5 border-t border-[#E9DDC9]">
-                <div className="rounded-2xl border border-[#7A5331]/20 bg-gradient-to-br from-[#D7A93C] to-[#7A5331] p-5 text-white shadow-md shadow-[#7A5331]/20">
-                  <Sparkles className="w-5 h-5 mb-2" />
-                  <p className="text-xs font-semibold">Cutella Premium</p>
-                  <p className="text-[11px] opacity-90 mt-0.5">Kelola konten dengan mudah</p>
-                </div>
-              </div>
-            </motion.aside>
-          )}
-        </AnimatePresence>
+            </div>
+          </div>
+          <nav className="flex-1 space-y-2 overflow-y-auto p-4">
+            <p className="px-4 pb-2 pt-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#A27A42]">Menu utama</p>
+            {MENU.map((item) => {
+              const Icon = item.icon
+              const isActive = active === item.key
+              return (
+                <button
+                  key={item.key}
+                  onClick={() => { setActive(item.key); setSidebarOpen(false) }}
+                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-base font-semibold transition-all ${
+                    isActive
+                      ? 'bg-[#3D2A18] text-[#FFF9F2] shadow-md shadow-[#3D2A18]/20'
+                      : 'text-[#6F5A44] hover:bg-[#FFF1D7] hover:text-[#3D2A18]'
+                  }`}
+                >
+                  <Icon className="w-[18px] h-[18px]" />
+                  <span>{item.label}</span>
+                </button>
+              )
+            })}
+          </nav>
+        </aside>
 
         <div className="flex-1 min-w-0">
           <header className="sticky top-0 z-30 border-b border-[#E9DDC9]/80 bg-[#FFF9F2]/85 backdrop-blur-xl">
             <div className="flex h-20 items-center justify-between px-5 sm:px-6 lg:px-10">
               <div className="flex items-center gap-3">
-                <Button variant="ghost" size="icon" onClick={() => setSidebarOpen(!sidebarOpen)}>
+                <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setSidebarOpen(!sidebarOpen)}>
                   <Menu className="w-5 h-5" />
                 </Button>
                 <h1 className="hidden text-xl font-bold tracking-tight sm:block">
@@ -164,13 +151,6 @@ const App = () => {
                 </h1>
               </div>
               <div className="flex items-center gap-2">
-                <Button variant="ghost" size="icon" onClick={() => setDark(!dark)}>
-                  {dark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-                </Button>
-                <Button variant="ghost" size="icon" className="relative">
-                  <Bell className="w-5 h-5" />
-                  <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-destructive" />
-                </Button>
                 <DropdownMenu>
                   <DropdownMenuTrigger onClick={() => setActive('pengaturan')} className="flex items-center gap-3 rounded-lg py-1.5 pl-2 pr-3 hover:bg-muted transition-colors">
                       <Avatar className="w-8 h-8">
@@ -240,7 +220,7 @@ const DashboardPage = ({ onNav }: { onNav: Dispatch<SetStateAction<string>> }) =
   if (loading) return (
     <div className="space-y-6">
       <Skeleton className="h-8 w-64" />
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">{[1,2].map(i => <Skeleton key={i} className="h-32" />)}</div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">{[1,2].map(i => <Skeleton key={i} className="h-24" />)}</div>
     </div>
   )
 
@@ -250,18 +230,20 @@ const DashboardPage = ({ onNav }: { onNav: Dispatch<SetStateAction<string>> }) =
         <h2 className="text-3xl font-bold tracking-tight">Selamat Datang, Admin!</h2>
         <p className="text-muted-foreground mt-1">Berikut ringkasan aktivitas Cutella Presto hari ini.</p>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {cards.map((c, i) => {
           const Icon = c.icon
           return (
             <motion.div key={c.label} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
-              <Card className="relative overflow-hidden border-[#E9DDC9] bg-white shadow-sm hover:shadow-md transition-shadow">
-                <CardContent className="p-6">
-                  <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${c.color} flex items-center justify-center mb-3 shadow-md`}>
+              <Card className="border-[#E9DDC9] bg-white shadow-sm hover:shadow-md transition-shadow">
+                <CardContent className="flex items-center gap-3 p-4">
+                  <div className={`w-10 h-10 shrink-0 rounded-lg bg-gradient-to-br ${c.color} flex items-center justify-center shadow-md`}>
                     <Icon className="w-5 h-5 text-white" />
                   </div>
-                  <div className="text-3xl font-bold">{c.value}</div>
-                  <div className="text-xs text-muted-foreground mt-1">{c.label}</div>
+                  <div className="min-w-0">
+                    <div className="text-2xl font-bold leading-tight">{c.value}</div>
+                    <div className="text-xs text-muted-foreground truncate">{c.label}</div>
+                  </div>
                 </CardContent>
               </Card>
             </motion.div>
@@ -303,7 +285,6 @@ const ProdukPage = () => {
   const [items, setItems] = useState<Product[]>([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
-  const [filterStatus, setFilterStatus] = useState('all')
   const [sortBy, setSortBy] = useState('newest')
   const [page, setPage] = useState(1)
   const perPage = 8
@@ -323,13 +304,11 @@ const ProdukPage = () => {
   const filtered = useMemo(() => {
     let r = items
     if (search) r = r.filter(p => p.nama.toLowerCase().includes(search.toLowerCase()))
-    if (filterStatus !== 'all') r = r.filter(p => p.status === filterStatus)
     if (sortBy === 'newest') r = [...r].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
     if (sortBy === 'name') r = [...r].sort((a, b) => a.nama.localeCompare(b.nama))
     if (sortBy === 'price') r = [...r].sort((a, b) => b.harga250 - a.harga250)
-    if (sortBy === 'stock') r = [...r].sort((a, b) => b.stok - a.stok)
     return r
-  }, [items, search, filterStatus, sortBy])
+  }, [items, search, sortBy])
 
   const paged = filtered.slice((page - 1) * perPage, page * perPage)
   const totalPages = Math.max(1, Math.ceil(filtered.length / perPage))
@@ -386,21 +365,12 @@ const ProdukPage = () => {
               <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <Input placeholder="Cari produk..." value={search} onChange={e => setSearch(e.target.value)} className="border-[#DCC5A0] bg-[#FFFDF9] pl-9 focus-visible:border-[#A85A1B]" />
             </div>
-            <Select value={filterStatus} onValueChange={value => value && setFilterStatus(value)}>
-              <SelectTrigger className="w-full border-[#DCC5A0] bg-[#FFFDF9] md:w-40"><Filter className="w-4 h-4 mr-2" /><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">Semua Status</SelectItem>
-                <SelectItem value="Tersedia">Tersedia</SelectItem>
-                <SelectItem value="Habis">Habis</SelectItem>
-              </SelectContent>
-            </Select>
             <Select value={sortBy} onValueChange={value => value && setSortBy(value)}>
-              <SelectTrigger className="w-full border-[#DCC5A0] bg-[#FFFDF9] md:w-40"><SelectValue /></SelectTrigger>
+              <SelectTrigger className="w-full border-[#DCC5A0] bg-[#FFFDF9] md:w-44"><Filter className="w-4 h-4 mr-2" /><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="newest">Terbaru</SelectItem>
                 <SelectItem value="name">Nama A-Z</SelectItem>
                 <SelectItem value="price">Harga Tertinggi</SelectItem>
-                <SelectItem value="stock">Stok Terbanyak</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -633,142 +603,8 @@ const VisiMisiPage = () => {
   )
 }
 
-const PerjalananPage = () => {
-  const [items, setItems] = useState<Timeline[]>([])
-  const [loading, setLoading] = useState(true)
-  const [modalOpen, setModalOpen] = useState(false)
-  const [editing, setEditing] = useState<Timeline | null>(null)
-  const [form, setForm] = useState({ tahun: '', judul: '', deskripsi: '' })
-
-  const load = async () => { try { setItems(await api<Timeline[]>('timeline')) } catch (e) { toast.error(errorMessage(e)) } finally { setLoading(false) } }
-  useEffect(() => { load() }, [])
-
-  const openAdd = () => { setEditing(null); setForm({ tahun: '', judul: '', deskripsi: '' }); setModalOpen(true) }
-  const openEdit = (t: Timeline) => { setEditing(t); setForm({ tahun: t.tahun, judul: t.judul, deskripsi: t.deskripsi }); setModalOpen(true) }
-  const save = async () => {
-    if (!form.tahun || !form.judul) { toast.error('Tahun dan judul wajib'); return }
-    try {
-      if (editing) await api(`timeline/${editing.id}`, { method: 'PUT', body: form })
-      else await api('timeline', { method: 'POST', body: form })
-      toast.success('Tersimpan'); setModalOpen(false); load()
-    } catch (e) { toast.error(errorMessage(e)) }
-  }
-  const del = async (id: string) => { if (!confirm('Hapus timeline ini?')) return; try { await api(`timeline/${id}`, { method: 'DELETE' }); toast.success('Dihapus'); load() } catch (e) { toast.error(errorMessage(e)) } }
-  const reorder = async (next: Timeline[]) => { setItems(next); try { await api('timeline/reorder', { method: 'POST', body: { ids: next.map(t => t.id) } }); toast.success('Urutan diperbarui') } catch (e) { toast.error(errorMessage(e)) } }
-
-  if (loading) return <Skeleton className="h-96" />
-
-  return (
-    <div className="space-y-6 max-w-4xl">
-      <div className="flex items-center justify-between">
-        <div><h2 className="text-2xl font-bold">Perjalanan Kami</h2><p className="text-muted-foreground text-sm">Kelola timeline perjalanan Cutella</p></div>
-        <Button onClick={openAdd} className="rounded-xl px-5 shadow-sm"><Plus className="w-4 h-4 mr-2" />Tambah</Button>
-      </div>
-      <Card>
-        <CardContent className="p-6">
-          {items.length === 0 ? (
-            <p className="text-center py-12 text-muted-foreground">Belum ada timeline</p>
-          ) : (
-            <DraggableList items={items} onReorder={reorder} renderItem={(t) => (
-              <div className="flex items-start gap-4">
-                <div className="w-16 shrink-0 text-primary font-bold text-lg">{t.tahun}</div>
-                <div className="flex-1 min-w-0">
-                  <div className="font-semibold">{t.judul}</div>
-                  <div className="text-sm text-muted-foreground">{t.deskripsi}</div>
-                </div>
-                <Button size="icon" variant="ghost" onClick={() => openEdit(t)}><Edit3 className="w-4 h-4" /></Button>
-                <Button size="icon" variant="ghost" className="text-destructive" onClick={() => del(t.id)}><Trash2 className="w-4 h-4" /></Button>
-              </div>
-            )} />
-          )}
-        </CardContent>
-      </Card>
-
-      <Dialog open={modalOpen} onOpenChange={setModalOpen}>
-        <DialogContent>
-          <DialogHeader><DialogTitle>{editing ? 'Edit Timeline' : 'Tambah Timeline'}</DialogTitle></DialogHeader>
-          <div className="space-y-3">
-            <div><Label>Tahun</Label><Input value={form.tahun} onChange={e => setForm({ ...form, tahun: e.target.value })} className="mt-2" /></div>
-            <div><Label>Judul</Label><Input value={form.judul} onChange={e => setForm({ ...form, judul: e.target.value })} className="mt-2" /></div>
-            <div><Label>Deskripsi</Label><Textarea rows={3} value={form.deskripsi} onChange={e => setForm({ ...form, deskripsi: e.target.value })} className="mt-2" /></div>
-          </div>
-          <DialogFooter>
-            <Button variant="ghost" onClick={() => setModalOpen(false)}>Batal</Button>
-            <Button onClick={save}>Simpan</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    </div>
-  )
-}
-
-const GaleriPage = () => {
-  const [items, setItems] = useState<GalleryItem[]>([])
-  const [loading, setLoading] = useState(true)
-  const [dragOver, setDragOver] = useState(false)
-
-  const load = async () => { try { setItems(await api<GalleryItem[]>('galeri')) } catch (e) { toast.error(errorMessage(e)) } finally { setLoading(false) } }
-  useEffect(() => { load() }, [])
-
-  const uploadFiles = async (files: File[]) => {
-    let count = 0
-    for (const f of files) {
-      if (!f.type.startsWith('image/')) continue
-      const dataUrl = await new Promise<string>((resolve, reject) => { const r = new FileReader(); r.onload = () => typeof r.result === 'string' ? resolve(r.result) : reject(new Error('File tidak dapat dibaca')); r.onerror = () => reject(new Error('File tidak dapat dibaca')); r.readAsDataURL(f) })
-      await api('galeri', { method: 'POST', body: { gambar: dataUrl, caption: '' } })
-      count++
-    }
-    if (count > 0) toast.success(`${count} gambar diupload`)
-    load()
-  }
-
-  const del = async (id: string) => { try { await api(`galeri/${id}`, { method: 'DELETE' }); toast.success('Dihapus'); load() } catch (e) { toast.error(errorMessage(e)) } }
-  const updateCaption = async (id: string, caption: string) => { try { await api(`galeri/${id}`, { method: 'PUT', body: { caption } }); toast.success('Caption diperbarui') } catch (e) { toast.error(errorMessage(e)) } }
-
-  if (loading) return <Skeleton className="h-96" />
-
-  return (
-    <div className="space-y-6">
-      <div><h2 className="text-2xl font-bold">Galeri</h2><p className="text-muted-foreground text-sm">Upload dan kelola foto galeri</p></div>
-      <div
-        onDragOver={(e) => { e.preventDefault(); setDragOver(true) }}
-        onDragLeave={() => setDragOver(false)}
-        onDrop={(e) => { e.preventDefault(); setDragOver(false); uploadFiles(Array.from(e.dataTransfer.files)) }}
-        className={`border-2 border-dashed rounded-xl p-10 text-center transition-colors ${dragOver ? 'border-primary bg-primary/5' : 'border-border'}`}
-      >
-        <Upload className="w-10 h-10 mx-auto text-muted-foreground mb-3" />
-        <p className="font-medium">Drag & drop gambar di sini</p>
-        <p className="text-sm text-muted-foreground">atau</p>
-        <label className="inline-block mt-2">
-          <span className="px-4 py-2 rounded-md bg-primary text-primary-foreground text-sm font-medium cursor-pointer inline-block">Pilih File</span>
-          <input type="file" accept="image/*" multiple className="hidden" onChange={e => uploadFiles(Array.from(e.target.files ?? []))} />
-        </label>
-      </div>
-
-      {items.length === 0 ? (
-        <p className="text-center py-12 text-muted-foreground">Belum ada gambar</p>
-      ) : (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {items.map(g => (
-            <motion.div key={g.id} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="group relative rounded-xl overflow-hidden border border-border bg-card">
-              <div className="aspect-square overflow-hidden bg-muted"><img src={g.gambar} alt={g.caption} className="w-full h-full object-cover group-hover:scale-105 transition-transform" /></div>
-              <div className="p-3 space-y-2">
-                <Input defaultValue={g.caption} placeholder="Beri caption..." onBlur={e => e.target.value !== g.caption && updateCaption(g.id, e.target.value)} className="text-sm h-8" />
-                <Button size="sm" variant="ghost" className="w-full text-destructive" onClick={() => del(g.id)}><Trash2 className="w-3.5 h-3.5 mr-1" />Hapus</Button>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      )}
-    </div>
-  )
-}
-
 const TestimoniPage = () => {
   const [items, setItems] = useState<Testimonial[]>([])
-  useEffect(() => {
-    console.log(items)
-  }, [items])
   const [loading, setLoading] = useState(true)
   const [modalOpen, setModalOpen] = useState(false)
   const [editing, setEditing] = useState<Testimonial | null>(null)
@@ -844,10 +680,7 @@ const TestimoniPage = () => {
   {[1,2,3,4,5].map((i) => (
     <Star
       key={i}
-      onClick={() => {
-        console.log("klik", i)
-        setForm((prev) => ({ ...prev, rating: i }))
-      }}
+      onClick={() => setForm((prev) => ({ ...prev, rating: i }))}
       className={`h-8 w-8 cursor-pointer transition ${
         i <= form.rating
           ? "fill-yellow-500 text-yellow-500"
@@ -863,101 +696,6 @@ const TestimoniPage = () => {
           <DialogFooter><Button variant="ghost" onClick={() => setModalOpen(false)}>Batal</Button><Button onClick={save}>Simpan</Button></DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
-  )
-}
-
-const FAQPage = () => {
-  const [items, setItems] = useState<Faq[]>([])
-  const [loading, setLoading] = useState(true)
-  const [modalOpen, setModalOpen] = useState(false)
-  const [editing, setEditing] = useState<Faq | null>(null)
-  const [form, setForm] = useState({ pertanyaan: '', jawaban: '' })
-
-  const load = async () => { try { setItems(await api<Faq[]>('faq')) } catch (e) { toast.error(errorMessage(e)) } finally { setLoading(false) } }
-  useEffect(() => { load() }, [])
-
-  const openAdd = () => { setEditing(null); setForm({ pertanyaan: '', jawaban: '' }); setModalOpen(true) }
-  const openEdit = (f: Faq) => { setEditing(f); setForm({ pertanyaan: f.pertanyaan, jawaban: f.jawaban }); setModalOpen(true) }
-  const save = async () => {
-    try {
-      if (editing) await api(`faq/${editing.id}`, { method: 'PUT', body: form })
-      else await api('faq', { method: 'POST', body: form })
-      toast.success('Tersimpan'); setModalOpen(false); load()
-    } catch (e) { toast.error(errorMessage(e)) }
-  }
-  const del = async (id: string) => { if (!confirm('Hapus FAQ?')) return; try { await api(`faq/${id}`, { method: 'DELETE' }); toast.success('Dihapus'); load() } catch (e) { toast.error(errorMessage(e)) } }
-
-  if (loading) return <Skeleton className="h-96" />
-
-  return (
-    <div className="space-y-6 max-w-4xl">
-      <div className="flex items-center justify-between">
-        <div><h2 className="text-2xl font-bold">FAQ</h2><p className="text-muted-foreground text-sm">Kelola pertanyaan yang sering ditanyakan</p></div>
-        <Button onClick={openAdd}><Plus className="w-4 h-4 mr-2" />Tambah</Button>
-      </div>
-      <div className="space-y-3">
-        {items.length === 0 ? <p className="text-center py-12 text-muted-foreground">Belum ada FAQ</p> :
-          items.map(f => (
-            <Card key={f.id}>
-              <CardContent className="p-4">
-                <div className="flex items-start gap-3">
-                  <HelpCircle className="w-5 h-5 text-primary mt-0.5 shrink-0" />
-                  <div className="flex-1 min-w-0">
-                    <div className="font-semibold mb-1">{f.pertanyaan}</div>
-                    <p className="text-sm text-muted-foreground">{f.jawaban}</p>
-                  </div>
-                  <Button size="icon" variant="ghost" onClick={() => openEdit(f)}><Edit3 className="w-4 h-4" /></Button>
-                  <Button size="icon" variant="ghost" className="text-destructive" onClick={() => del(f.id)}><Trash2 className="w-4 h-4" /></Button>
-                </div>
-              </CardContent>
-            </Card>
-          ))
-        }
-      </div>
-      <Dialog open={modalOpen} onOpenChange={setModalOpen}>
-        <DialogContent>
-          <DialogHeader><DialogTitle>{editing ? 'Edit' : 'Tambah'} FAQ</DialogTitle></DialogHeader>
-          <div className="space-y-3">
-            <div><Label>Pertanyaan</Label><Input value={form.pertanyaan} onChange={e => setForm({ ...form, pertanyaan: e.target.value })} className="mt-2" /></div>
-            <div><Label>Jawaban</Label><Textarea rows={4} value={form.jawaban} onChange={e => setForm({ ...form, jawaban: e.target.value })} className="mt-2" /></div>
-          </div>
-          <DialogFooter><Button variant="ghost" onClick={() => setModalOpen(false)}>Batal</Button><Button onClick={save}>Simpan</Button></DialogFooter>
-        </DialogContent>
-      </Dialog>
-    </div>
-  )
-}
-
-const KontakPage = () => {
-  const [form, setForm] = useState({ alamat: '', whatsapp: '', email: '', instagram: '', facebook: '', tiktok: '', mapsEmbed: '' })
-  const [loading, setLoading] = useState(true)
-
-  const load = async () => { try { const d = await api<Partial<Contact>>('kontak'); setForm(prev => ({ ...prev, ...d })) } catch (e) { toast.error(errorMessage(e)) } finally { setLoading(false) } }
-  useEffect(() => { load() }, [])
-
-  const save = async () => { try { await api('kontak', { method: 'PUT', body: form }); toast.success('Kontak tersimpan, otomatis muncul di website') } catch (e) { toast.error(errorMessage(e)) } }
-
-  if (loading) return <Skeleton className="h-96" />
-
-  return (
-    <div className="space-y-6 max-w-3xl">
-      <div><h2 className="text-2xl font-bold">Kontak</h2><p className="text-muted-foreground text-sm">Informasi ini akan tampil di website utama</p></div>
-      <Card>
-        <CardContent className="p-6 space-y-4">
-          <div><Label>Alamat</Label><Textarea rows={2} value={form.alamat || ''} onChange={e => setForm({ ...form, alamat: e.target.value })} className="mt-2" /></div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div><Label>WhatsApp</Label><Input value={form.whatsapp || ''} onChange={e => setForm({ ...form, whatsapp: e.target.value })} className="mt-2" /></div>
-            <div><Label>Email</Label><Input value={form.email || ''} onChange={e => setForm({ ...form, email: e.target.value })} className="mt-2" /></div>
-            <div><Label>Instagram</Label><Input value={form.instagram || ''} onChange={e => setForm({ ...form, instagram: e.target.value })} className="mt-2" /></div>
-            <div><Label>Facebook</Label><Input value={form.facebook || ''} onChange={e => setForm({ ...form, facebook: e.target.value })} className="mt-2" /></div>
-            <div><Label>TikTok</Label><Input value={form.tiktok || ''} onChange={e => setForm({ ...form, tiktok: e.target.value })} className="mt-2" /></div>
-          </div>
-          <div><Label>Google Maps Embed URL</Label><Textarea rows={3} value={form.mapsEmbed || ''} onChange={e => setForm({ ...form, mapsEmbed: e.target.value })} className="mt-2" /></div>
-          {form.mapsEmbed && <div className="rounded-lg overflow-hidden border border-border aspect-video"><iframe src={form.mapsEmbed} className="w-full h-full" title="map" /></div>}
-          <Button onClick={save} className="gap-2"><Save className="w-4 h-4" />Simpan Perubahan</Button>
-        </CardContent>
-      </Card>
     </div>
   )
 }
